@@ -176,12 +176,12 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(sitemap.count(f"<loc>{u}</loc>"), 1, u)
 
     @unittest.skipUnless((gen.APP_RESOURCES / "questions-en.json").exists(), "app repo not checked out")
-    def test_real_data_gives_the_same_167_free_questions_in_both_languages(self):
+    def test_real_data_gives_the_same_176_free_questions_in_both_languages(self):
         ids = {}
         for lang in ("en", "fr"):
             cfg = gen.LANGS[lang]
             _, questions = gen.load_questions(cfg, gen.APP_RESOURCES / cfg["questions"], gen.APP_RESOURCES / cfg["sections"])
-            self.assertEqual(len(questions), 167, lang)
+            self.assertEqual(len(questions), 176, lang)
             self.assertFalse(any(x.get("current") for x in questions))
             self.assertTrue(set(cfg["samples"]) <= {x["id"] for x in questions})
             ids[lang] = [x["id"] for x in questions]
